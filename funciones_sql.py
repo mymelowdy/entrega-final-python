@@ -174,7 +174,7 @@ def eliminar(id_producto):
         if conexion:
             conexion.close()
 
-# Pide un límite y muestra los productos que tienen esa cantidad o menos
+# Obtiene los productos con cantidad igual o menor al límite
 def obtener_bajo_stock(limite):
     conexion = None
     try:
