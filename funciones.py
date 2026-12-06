@@ -65,7 +65,7 @@ def mostrar(productos):
         print(f"   Precio: ${precio:.2f}")
         print()
 
-
+# Registra un producto pidiendo los datos al usuario
 def registrar_producto():
     nombre = pedir_texto("Ingrese el nombre del producto: ")
     descripcion = pedir_texto("Ingrese una descripción breve: ")
@@ -75,11 +75,11 @@ def registrar_producto():
     if funciones_sql.registrar(nombre, descripcion, cantidad, precio, categoria):
         imprimir(f"El producto {nombre} ha sido agregado correctamente.", VERDE)
 
-
+# Muestra todos los productos registrados
 def ver_productos():
     mostrar(funciones_sql.obtener_todos())
 
-
+# Busca un producto por ID, nombre o categoría y lo muestra en pantalla
 def buscar_producto():
     print("Buscar por: 1. ID  2. Nombre  3. Categoría")
     opcion = input("Seleccione una opción: ").strip()
@@ -97,7 +97,7 @@ def buscar_producto():
         case _:
             imprimir("La opción ingresada no es válida, intente de nuevo", ROJO)
 
-
+# Muestra el producto por su ID y permite actualizar un dato
 def actualizar_producto():
     id_producto = pedir_entero("Ingrese el ID del producto a actualizar: ")
     resultado = funciones_sql.obtener_por_id(id_producto)
@@ -137,7 +137,7 @@ def actualizar_producto():
         case _:
             imprimir("La opción ingresada no es válida, intente de nuevo", ROJO)
 
-
+# Pide al usuario el ID, muestra el producto y lo elimina si confirma
 def eliminar_producto():
     id_producto = pedir_entero("Ingrese el ID del producto a eliminar: ")
     resultado = funciones_sql.obtener_por_id(id_producto)
@@ -154,7 +154,7 @@ def eliminar_producto():
     else:
         print("Eliminación cancelada")
 
-
+# Pide un límite y muestra los productos que tienen esa cantidad o menos
 def reporte_stock():
     limite = pedir_entero("Mostrar productos con cantidad igual o menor a: ")
     productos = funciones_sql.obtener_bajo_stock(limite)

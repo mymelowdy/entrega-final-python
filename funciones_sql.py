@@ -1,7 +1,7 @@
 import sqlite3
 from conexion import conectar
 
-
+# Guarda un producto en la base de datos
 def registrar(nombre, descripcion, cantidad, precio, categoria):
     conexion = None
     try:
@@ -17,7 +17,7 @@ def registrar(nombre, descripcion, cantidad, precio, categoria):
         if conexion:
             conexion.close()
 
-
+# Obtiene todos los productos de la base de datos
 def obtener_todos():
     conexion = None
     try:
@@ -32,7 +32,7 @@ def obtener_todos():
         if conexion:
             conexion.close()
 
-
+# Busca un producto por su ID
 def obtener_por_id(id_producto):
     conexion = None
     try:
@@ -78,7 +78,7 @@ def obtener_por_categoria(texto):
         if conexion:
             conexion.close()
 
-
+# Actualiza el nombre de un producto por su ID
 def actualizar_nombre(id_producto, nombre):
     conexion = None
     try:
@@ -94,7 +94,7 @@ def actualizar_nombre(id_producto, nombre):
         if conexion:
             conexion.close()
 
-
+# Actualiza la descripción de un producto por su ID
 def actualizar_descripcion(id_producto, descripcion):
     conexion = None
     try:
@@ -110,7 +110,7 @@ def actualizar_descripcion(id_producto, descripcion):
         if conexion:
             conexion.close()
 
-
+# Actualiza la categoría de un producto por su ID
 def actualizar_categoria(id_producto, categoria):
     conexion = None
     try:
@@ -126,7 +126,7 @@ def actualizar_categoria(id_producto, categoria):
         if conexion:
             conexion.close()
 
-
+# Actualiza la cantidad de un producto por su ID
 def actualizar_cantidad(id_producto, cantidad):
     conexion = None
     try:
@@ -142,7 +142,7 @@ def actualizar_cantidad(id_producto, cantidad):
         if conexion:
             conexion.close()
 
-
+# Actualiza el precio de un producto por su ID
 def actualizar_precio(id_producto, precio):
     conexion = None
     try:
@@ -158,7 +158,7 @@ def actualizar_precio(id_producto, precio):
         if conexion:
             conexion.close()
 
-
+# Elimina un producto por su ID
 def eliminar(id_producto):
     conexion = None
     try:
@@ -174,7 +174,7 @@ def eliminar(id_producto):
         if conexion:
             conexion.close()
 
-
+# Pide un límite y muestra los productos que tienen esa cantidad o menos
 def obtener_bajo_stock(limite):
     conexion = None
     try:
